@@ -19,7 +19,20 @@ pub struct Request<'a> {
     // so each turn reads the previous turn's prefix from cache.
     pub cache_control: CacheControl,
     pub thinking: Thinking,
+    pub output_config: OutputConfig,
     pub stream: bool,
+}
+
+#[derive(Serialize)]
+pub struct OutputConfig {
+    pub effort: Effort,
+}
+
+/// How hard the model thinks. Sent explicitly: Opus 5.5 defaults to medium.
+#[derive(Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Effort {
+    High,
 }
 
 #[derive(Serialize)]

@@ -6,8 +6,8 @@ use serde_json::{Value, json};
 use tokio::sync::{mpsc, oneshot};
 
 use crate::api::{
-    Block, CacheControl, Client, Message, Request, Role, StopReason, Thinking, ThinkingDisplay,
-    Tool, Update, Usage,
+    Block, CacheControl, Client, Effort, Message, OutputConfig, Request, Role, StopReason,
+    Thinking, ThinkingDisplay, Tool, Update, Usage,
 };
 use crate::mcp::Mcp;
 use crate::store::Store;
@@ -223,6 +223,9 @@ impl Agent {
                 cache_control: CacheControl::Ephemeral,
                 thinking: Thinking::Adaptive {
                     display: ThinkingDisplay::Updates,
+                },
+                output_config: OutputConfig {
+                    effort: Effort::High,
                 },
                 stream: true,
             };
